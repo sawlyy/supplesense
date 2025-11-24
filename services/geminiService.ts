@@ -1,8 +1,8 @@
-
 import { GoogleGenAI, Type } from "@google/genai";
 import { Supplement } from "../types";
 
-const apiKey = process.env.API_KEY;
+// Safety check for process environment to prevent browser crashes
+const apiKey = (typeof process !== 'undefined' && process.env) ? process.env.API_KEY : undefined;
 
 // Dati di fallback aggiornati (Senza prezzi)
 const MOCK_RESULTS: Supplement[] = [
